@@ -1,0 +1,54 @@
+# Visualization Basics and Setup
+
+Date: 2025-09-25
+
+## Goal
+Minimal setup to generate visualizations consistently across scripts and tests.
+
+## Environment
+- matplotlib
+- seaborn
+- plotly (optional, interactive)
+
+## Style/Fonts
+```python
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style='whitegrid', context='talk')
+plt.rcParams.update({
+    'figure.figsize': (10, 6),
+    'axes.titlesize': 16,
+    'axes.labelsize': 13,
+    'xtick.labelsize': 11,
+    'ytick.labelsize': 11,
+    'legend.fontsize': 11,
+    'savefig.dpi': 150,
+})
+```
+
+## Save Helper
+```python
+import os
+
+def savefig(path: str):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    plt.tight_layout()
+    plt.savefig(path, bbox_inches='tight')
+    print(f'Saved: {path}')
+```
+
+## Palette
+```python
+PALETTE = sns.color_palette('Set2', 8)
+```
+
+## Reproducibility
+- Always include run timestamp in output directory (already implemented in tests)
+- Use consistent class order for labels when possible
+
+## Output locations
+- Preferred: `logs/analysis/` or per-run folders under `logs/` created by tests
+
+
